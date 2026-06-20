@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/geist@1/dist/fonts/geist-sans/style.css');
+
+@import "tailwindcss";
+
+/**
+ * Ryverse Design Tokens (Tailwind v4)
+ * ------------------------------------
+ * LOCKED PALETTE: Midnight Navy & Burgundy.
+ * Navy shares the cool family with the cyan circuit logo (cohesive).
+ * Burgundy is the ONLY warm accent — never add a second warm color.
+ * Cyan is reserved for the logo mark + "live" indicators only.
+ * Source of truth: DESIGN_SYSTEM.md — keep both in sync.
+ */
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Geist', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-ry-bg: #07090F;
+  --color-ry-surface: #0E121C;
+  --color-ry-navy: #0F172A;
+  --color-ry-navy-light: #1B2A4A;
+  --color-ry-burgundy: #8E2A3D;
+  --color-ry-burgundy-light: #C9667A;
+  --color-ry-cyan: #22D3EE;
+  --color-ry-text: #F5F0E8;
+  --color-ry-sub: #9CA3B5;
+  --color-ry-muted: #5D6478;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07090F;
+  color: #F5F0E8;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use Geist for a sharper, more technical feel than body Inter */
+h1, h2, h3, h4 {
+  font-family: 'Geist', 'Inter', sans-serif;
+}
+
+/* Scrollbar — burgundy thumb instead of old indigo */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #07090F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 42, 61, 0.4);
+  border-radius: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(142, 42, 61, 0.35);
+  color: #F5F0E8;
+}
+
+/* Live dot pulse — stays cyan, this is the one reserved use case */
+@keyframes livePulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 0; transform: scale(2); }
+}
+
+.live-ring {
+  animation: livePulse 1.5s ease-in-out infinite;
+}
