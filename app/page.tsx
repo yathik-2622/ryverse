@@ -28,7 +28,6 @@ import CircuitTrace from "@/components/CircuitTrace";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
-import ParticleBackground from "@/components/ParticleBackground";
 
 function LogoAura() {
   return (
@@ -132,7 +131,6 @@ export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#07090F] text-[#F5F0E8] overflow-hidden flex flex-col items-center justify-center px-6">
       <CircuitTrace />
-      <ParticleBackground />
 
       <motion.div
         data-circuit-trigger="0"
