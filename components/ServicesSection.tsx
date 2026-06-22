@@ -3,11 +3,11 @@
  * ----------------
  * States plainly what Ryverse does, before any proof-of-work is shown.
  *
- * Motion upgrade: previously hover only changed background tint/border
- * color — no actual movement, cards felt flat once the entrance animation
- * finished. Added a real hover lift (translateY -6px + slight scale) via
- * framer-motion's whileHover, and the checkmark list now staggers in
- * individually instead of all appearing at once with the parent card.
+ * UPDATED per RYVERSE_MASTER_CONTEXT_V2's "What Ryverse Builds" — exactly
+ * 4 categories: Knowledge Intelligence Systems, Agentic AI Pipelines,
+ * AI Architecture Advisory, AI Modernization. Renamed to match the doc
+ * exactly rather than bolting a 4th card onto mismatched names. Grid
+ * changed from 3 to 4 columns on large screens.
  *
  * Palette: Midnight Navy & Burgundy (locked — see DESIGN_SYSTEM.md).
  */
@@ -24,14 +24,14 @@ interface Service {
 
 const SERVICES: Service[] = [
   {
-    id: "rag",
-    title: "RAG & Knowledge Systems",
+    id: "knowledge",
+    title: "Knowledge Intelligence Systems",
     description:
       "Document intelligence platforms that let your team query internal knowledge — policies, reports, SOPs — with accurate, cited answers instead of generic chatbot guesses.",
     capabilities: [
+      "RAG & Graph RAG platforms",
       "Retrieval pipeline design",
       "Chunking strategy selection",
-      "Vector + graph retrieval",
     ],
   },
   {
@@ -51,9 +51,20 @@ const SERVICES: Service[] = [
     description:
       "Before you build, know what to build. Honest guidance on which AI approach fits your problem — and an equally honest answer when AI isn't the right tool at all.",
     capabilities: [
+      "RAG vs. fine-tuning decisions",
+      "When NOT to use AI",
       "Stack & framework selection",
-      "Build vs. buy assessment",
-      "Technical feasibility review",
+    ],
+  },
+  {
+    id: "modernization",
+    title: "AI Modernization",
+    description:
+      "Legacy systems and databases don't need a rewrite from scratch — they need a clear migration path. Modernizing data architecture so AI can actually be built on top of it.",
+    capabilities: [
+      "Database migration",
+      "Medallion architecture",
+      "Schema gap analysis",
     ],
   },
 ];
@@ -82,25 +93,25 @@ export default function ServicesSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {SERVICES.map((service, i) => (
             <motion.div
               key={service.id}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               whileHover={{ y: -6, scale: 1.015 }}
-              className="flex flex-col rounded-2xl p-7 text-left border border-white/[0.10] bg-white/[0.04] backdrop-blur-md hover:bg-white/[0.07] hover:border-[#1B2A4A] transition-colors duration-300 cursor-default"
+              className="flex flex-col rounded-2xl p-6 text-left border border-white/[0.10] bg-white/[0.04] backdrop-blur-md hover:bg-white/[0.07] hover:border-[#1B2A4A] cursor-default"
               style={{ transition: "background-color 0.3s, border-color 0.3s" }}
             >
-              <h3 className="text-lg font-semibold text-[#F5F0E8] mb-3">
+              <h3 className="text-base font-semibold text-[#F5F0E8] mb-3 leading-snug">
                 {service.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#9CA3B5] mb-6 flex-1">
+              <p className="text-sm leading-relaxed text-[#9CA3B5] mb-5 flex-1">
                 {service.description}
               </p>
-              <ul className="space-y-2.5 pt-5 border-t border-white/[0.08]">
+              <ul className="space-y-2.5 pt-4 border-t border-white/[0.08]">
                 {service.capabilities.map((cap, ci) => (
                   <motion.li
                     key={cap}
@@ -109,7 +120,7 @@ export default function ServicesSection() {
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.35,
-                      delay: i * 0.12 + 0.3 + ci * 0.08,
+                      delay: i * 0.1 + 0.3 + ci * 0.08,
                       ease: "easeOut",
                     }}
                     className="flex items-center gap-2.5 text-xs font-mono text-[#D6D9E0]"

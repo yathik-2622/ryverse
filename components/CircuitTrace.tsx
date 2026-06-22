@@ -36,10 +36,10 @@ const TRACES = [
   "M0,420 L130,420 L130,380 L280,380 L280,350",
 ];
 
-// Each trace is now assigned to one of three trigger groups (hero / services
-// / projects) so multiple traces light up together when a section appears —
-// reads as a fuller, more noticeable pulse than one line at a time.
-const TRACE_GROUPS = [0, 1, 0, 2, 1, 2, 0, 1]; // index -> trigger group (0,1,2)
+// Each trace is assigned to one of four trigger groups (hero / services /
+// projects / about) so multiple traces light up together when a section
+// appears — reads as a fuller, more noticeable pulse than one line at a time.
+const TRACE_GROUPS = [0, 1, 0, 2, 1, 3, 0, 3]; // index -> trigger group (0,1,2,3)
 const PULSE_COLORS = ["#8E2A3D", "#22D3EE", "#8E2A3D", "#22D3EE", "#8E2A3D", "#22D3EE", "#8E2A3D", "#22D3EE"];
 
 const NODES = [
@@ -110,16 +110,39 @@ export default function CircuitTrace() {
         className="w-full h-full"
         style={{ y }}
       >
-        <g stroke="#1B2A4A" strokeWidth="1.2" fill="none" opacity="0.4">
-          {TRACES.map((d, i) => (
-            <path key={`static-${i}`} d={d} />
-          ))}
-        </g>
+        {/*
+          Quiet-zone mask: the page-wide trace pattern clusters several
+          nodes/lines near (260,40)-(400,90), which sits directly behind
+          the hero's LogoAura. Two separate circular/line patterns competing
+          in the same small area read as visual clutter rather than depth
+          (flagged directly from a user screenshot showing the overlap).
+          This radial gradient dims CircuitTrace's own pattern in that zone
+          only — LogoAura's ring stays full-strength, page-wide pattern
+          stays full-strength everywhere else.
+        */}
+        <defs>
+          <radialGradient id="quietZone" cx="38%" cy="22%" r="18%">
+            <stop offset="0%" stopColor="black" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="black" stopOpacity="0" />
+          </radialGradient>
+          <mask id="quietZoneMask">
+            <rect width="800" height="600" fill="white" />
+            <rect width="800" height="600" fill="url(#quietZone)" />
+          </mask>
+        </defs>
 
-        <g fill="#1B2A4A">
-          {NODES.map((n, i) => (
-            <circle key={`node-${i}`} cx={n.cx} cy={n.cy} r="2.8" />
-          ))}
+        <g mask="url(#quietZoneMask)">
+          <g stroke="#1B2A4A" strokeWidth="1.2" fill="none" opacity="0.4">
+            {TRACES.map((d, i) => (
+              <path key={`static-${i}`} d={d} />
+            ))}
+          </g>
+
+          <g fill="#1B2A4A">
+            {NODES.map((n, i) => (
+              <circle key={`node-${i}`} cx={n.cx} cy={n.cy} r="2.8" />
+            ))}
+          </g>
         </g>
 
         {/* Always-on ambient nodes — independent of scroll, gentle constant life */}

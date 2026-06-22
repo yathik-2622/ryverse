@@ -1,13 +1,18 @@
 /**
  * ProjectsSection
  * ----------------
- * Live, deployed proof-of-work — Nexus Agent, Iris Visual AI, Iris Predictor.
+ * Capability demonstrations, not a personal project showcase — per
+ * POSITIONING.md.
  *
- * Motion upgrade: cards now lift on hover (whileHover) instead of only
- * shifting color. Stack pills stagger in individually rather than appearing
- * instantly with the parent card. Filter buttons animate their active state
- * with layout-aware motion (framer-motion's layoutId) instead of an instant
- * CSS color swap — the active pill's highlight now slides between buttons.
+ * CORRECTION: AIger's Universe was added in the previous revision, but the
+ * master doc only lists a public GitHub repo for it — no live deployed URL,
+ * unlike Nexus Agent, Iris Visual AI, and Iris Predictor, which all have
+ * working .streamlit.app / .vercel.app links. User correctly flagged that
+ * "Our Work" should only contain things that are actually deployed and
+ * clickable right now. AIger's Universe is real and valuable as agentic-
+ * orchestration proof, but belongs somewhere else (About's GitHub link, or
+ * a future case-study section) — not presented here as a live demo
+ * alongside apps that genuinely are deployed.
  *
  * Palette: Midnight Navy & Burgundy (locked — see DESIGN_SYSTEM.md).
  */
@@ -34,11 +39,11 @@ const PROJECTS: Project[] = [
     name: "Nexus Agent",
     tagline: "Agentic RAG · LangGraph · Qdrant",
     description:
-      "Intelligent agentic pipeline orchestrated with LangGraph that dynamically routes user queries between real-time weather APIs and a local Qdrant vector database — deciding at runtime which tool to call.",
+      "An agentic pipeline that dynamically routes queries between a real-time weather API and a local vector database — deciding at runtime which tool to call, rather than following a fixed script. This is the same decision-routing pattern used in production retrieval systems.",
     stack: ["LangGraph", "Qdrant", "Python", "Streamlit", "RAG"],
     category: "agent",
     highlight: "Dynamic tool routing — no hardcoded flow",
-    links: [{ label: "Launch App", url: "https://rystudios-nexus-agent.streamlit.app/" }],
+    links: [{ label: "View Demo", url: "https://rystudios-nexus-agent.streamlit.app/" }],
     repo: "https://github.com/yathik-2622/Nexus-RAG-Agent",
   },
   {
@@ -46,11 +51,11 @@ const PROJECTS: Project[] = [
     name: "Iris Visual AI",
     tagline: "FastAPI · 3D Plotly · Vercel",
     description:
-      "Real-time Iris species classifier with interactive 3D Plotly visualization. FastAPI backend serves predictions; vanilla JS frontend renders the result — zero framework overhead.",
+      "A real-time classifier with an interactive 3D decision-boundary visualization, served via a FastAPI backend with zero framework overhead on the frontend. Demonstrates how model output can be made interpretable, not just accurate.",
     stack: ["FastAPI", "Scikit-learn", "Plotly 3D", "Vanilla JS", "Vercel"],
     category: "vision",
     highlight: "3D decision boundary rendered in the browser",
-    links: [{ label: "Launch App", url: "https://rystudios-iris.vercel.app/" }],
+    links: [{ label: "View Demo", url: "https://rystudios-iris.vercel.app/" }],
     repo: "https://github.com/yathik-2622/iris-visual-ai",
   },
   {
@@ -58,11 +63,11 @@ const PROJECTS: Project[] = [
     name: "Iris Predictor",
     tagline: "Streamlit · Scikit-learn · Python",
     description:
-      "Interactive Iris species predictor with live confusion matrix and scatter plots. Real-time prediction as you move sliders — built with Streamlit for zero-deployment friction.",
+      "An interactive predictor with a live confusion matrix that updates on every input — built to show, not just claim, how a model's confidence and accuracy actually behave in real time.",
     stack: ["Streamlit", "Scikit-learn", "Python", "Matplotlib"],
     category: "ml",
     highlight: "Confusion matrix updates live on every prediction",
-    links: [{ label: "Launch App", url: "https://rystudios-iris.streamlit.app/" }],
+    links: [{ label: "View Demo", url: "https://rystudios-iris.streamlit.app/" }],
     repo: "https://github.com/yathik-2622/iris-streamlit-app",
   },
 ];
@@ -117,8 +122,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <span className="text-xs font-mono text-[#C9667A]">⟡ {project.highlight}</span>
       </div>
 
-      {/* Stack pills now stagger in individually instead of appearing
-          instantly with the parent card */}
       <div className="flex flex-wrap gap-1.5 mb-6">
         {project.stack.map((s, si) => (
           <motion.span
@@ -162,7 +165,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
           </svg>
-          GitHub
+          Source
         </a>
       </div>
     </motion.article>
@@ -174,7 +177,7 @@ export default function ProjectsSection() {
   const filtered = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="relative py-24 px-6 bg-transparent">
+    <section id="work" className="relative py-24 px-6 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <motion.div
           data-circuit-trigger="2"
@@ -185,18 +188,17 @@ export default function ProjectsSection() {
           className="mb-14 text-center flex flex-col items-center"
         >
           <p className="text-xs font-mono tracking-widest uppercase mb-4 text-[#8E2A3D]">
-            ⟡ Built &amp; Deployed
+            ⟡ Capability in Practice
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#F5F0E8] mb-3">
-            Projects
+            Our Work
           </h2>
           <p className="text-base max-w-xl text-[#5D6478] mb-6">
-            Live applications exploring agentic AI, RAG pipelines, and ML
-            visualization — built as RyStudios experiments.
+            Working systems, not slide decks. These live demonstrations show
+            the engineering patterns Ryverse applies to client problems —
+            agentic routing, interpretable ML, real-time retrieval.
           </p>
 
-          {/* Filter pills: active state now uses layoutId so the highlight
-              animates/slides between buttons instead of an instant color swap */}
           <div className="flex flex-wrap gap-2 justify-center relative">
             {(["all", "agent", "ml", "vision"] as const).map((cat) => (
               <button
