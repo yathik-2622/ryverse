@@ -27,11 +27,14 @@ import { motion } from "framer-motion";
 import CircuitTrace from "@/components/CircuitTrace";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import HowWeWork from "@/components/HowWeWork";
+import TrustSignals from "@/components/TrustSignals";
 import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
 
 function LogoAura() {
   return (
-    <div className="relative w-[220px] h-[220px] flex items-center justify-center mb-6">
+    <div className="relative w-[160px] h-[160px] sm:w-[220px] sm:h-[220px] flex items-center justify-center mb-6">
       <svg
         viewBox="0 0 280 280"
         className="absolute inset-0 w-full h-full"
@@ -121,7 +124,7 @@ function LogoAura() {
         width={140}
         height={140}
         priority
-        className="relative z-10"
+        className="relative z-10 w-[100px] h-[100px] sm:w-[140px] sm:h-[140px]"
       />
     </div>
   );
@@ -129,7 +132,7 @@ function LogoAura() {
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#07090F] text-[#F5F0E8] overflow-hidden flex flex-col items-center justify-center px-6">
+    <main className="relative min-h-screen bg-[#07090F] text-[#F5F0E8] overflow-x-hidden flex flex-col items-center justify-center px-4 sm:px-6">
       <CircuitTrace />
 
       <motion.div
@@ -175,8 +178,11 @@ export default function Home() {
       </motion.div>
 
       <ServicesSection />
+      <HowWeWork />
       <ProjectsSection />
+      <TrustSignals />
       <AboutSection />
+      <ContactSection />
     </main>
   );
 }

@@ -101,7 +101,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       className="group flex flex-col rounded-2xl p-7 text-left border border-white/[0.10] bg-white/[0.04] backdrop-blur-md hover:bg-white/[0.07] hover:border-[#1B2A4A] cursor-default"
       style={{ transition: "background-color 0.3s, border-color 0.3s" }}
     >
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
         <div>
           <div className="flex items-center gap-3 mb-1">
             <h3 className="text-lg font-semibold text-[#F5F0E8]">{project.name}</h3>
@@ -109,7 +109,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
           <p className="text-xs font-mono text-[#5D6478]">{project.tagline}</p>
         </div>
-        <span className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-[#1B2A4A]/40 border border-[#1B2A4A] text-[#9CA3B5] whitespace-nowrap">
+        <span className="self-start text-[10px] font-mono px-2.5 py-1 rounded-md bg-[#1B2A4A]/40 border border-[#1B2A4A] text-[#9CA3B5] whitespace-nowrap">
           {CATEGORY_LABELS[project.category]}
         </span>
       </div>
@@ -177,7 +177,7 @@ export default function ProjectsSection() {
   const filtered = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="relative py-24 px-6 bg-transparent">
+    <section id="work" className="relative py-16 sm:py-24 px-4 sm:px-6 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <motion.div
           data-circuit-trigger="2"

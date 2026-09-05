@@ -71,7 +71,7 @@ const SERVICES: Service[] = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="relative py-24 px-6 bg-transparent">
+    <section id="services" className="relative py-16 sm:py-24 px-4 sm:px-6 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <motion.div
           data-circuit-trigger="1"

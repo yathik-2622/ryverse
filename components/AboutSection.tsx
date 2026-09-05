@@ -48,7 +48,7 @@ const CREDENTIAL_TAGS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative py-24 px-6 bg-transparent">
+    <section id="about" className="relative py-16 sm:py-24 px-4 sm:px-6 bg-transparent">
       <div className="max-w-3xl mx-auto">
         <motion.div
           data-circuit-trigger="3"
