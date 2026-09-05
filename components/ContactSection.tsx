@@ -21,7 +21,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 
-const CONTACT_EMAIL = "ryverse2622@gmail.com";
+const CONTACT_EMAIL = "hello@ryverse.dev";
 
 export default function ContactSection() {
   const [email, setEmail] = useState("");
