@@ -1,18 +1,12 @@
 /**
  * TrustSignals
  * -------------
- * Honest, verifiable trust signals — rebuilt from real GitHub profile data
- * rather than guessed content. Every item here is real and inspectable.
+ * Proof of Work — real, verifiable achievements. No company names per
+ * POSITIONING.md. No fake testimonials.
  *
- * FRAMING RULE (per POSITIONING.md + master context): signals are framed
- * around what was BUILT and what it DID — not which company ran the contest
- * or employed the builder. No company names appear here.
- *
- * Items included:
- * 1. Phishing Detection Agent — hackathon 1st place, framed by the system
- * 2. AIger's Universe — multi-agent platform, hackathon prize, public MIT repo
- * 3. Cortex MCP Agent — real public product on GitHub (found in pinned repos)
- * 4. AI Code Debugger — real public product on GitHub (found in pinned repos)
+ * ORDER FIX: phishing card moved to last — it has no public repo link
+ * (internal hackathon project, not in public GitHub), so it's less
+ * immediately verifiable than the others. Stronger items first.
  *
  * Palette: Midnight Navy & Burgundy (locked — see DESIGN_SYSTEM.md).
  */
@@ -21,15 +15,6 @@
 import { motion } from "framer-motion";
 
 const SIGNALS = [
-  {
-    id: "phishing",
-    badge: "1st Place",
-    title: "Phishing Detection Agent",
-    detail:
-      "MCP-orchestrated detection system with RAG knowledge base, autonomous risk scoring, and a Damage Control module for incident response — built in 6 hours. Won for going beyond detection into active mitigation.",
-    link: "https://github.com/yathik-2622",
-    linkLabel: "Public repo →",
-  },
   {
     id: "aigers",
     badge: "Prize Won",
@@ -56,6 +41,15 @@ const SIGNALS = [
       "Intelligent real-time code debugger powered by Groq (Llama-3) and RAG with HuggingFace embeddings — production-grade Streamlit UI, syntax analysis, and WhatsApp-style chat interface.",
     link: "https://github.com/yathik-2622/AI-Code-Debugger",
     linkLabel: "Public repo →",
+  },
+  {
+    id: "phishing",
+    badge: "1st Place",
+    title: "Phishing Detection Agent",
+    detail:
+      "MCP-orchestrated detection system with RAG knowledge base, autonomous risk scoring, and a Damage Control module for incident response — built in 6 hours. Won for going beyond detection into active mitigation.",
+    link: null,
+    linkLabel: null,
   },
 ];
 
@@ -96,20 +90,26 @@ export default function TrustSignals() {
               <span className="inline-block self-start text-[10px] font-mono px-2.5 py-1 rounded-md bg-[#8E2A3D]/15 border border-[#8E2A3D]/30 text-[#C9667A] uppercase tracking-widest mb-4">
                 {signal.badge}
               </span>
-              <h3 className="text-base font-semibold text-[#F5F0E8] mb-2 flex-1">
+              <h3 className="text-base font-semibold text-[#F5F0E8] mb-2">
                 {signal.title}
               </h3>
-              <p className="text-xs leading-relaxed text-[#9CA3B5] mb-4">
+              <p className="text-xs leading-relaxed text-[#9CA3B5] mb-4 flex-1">
                 {signal.detail}
               </p>
-              <a
-                href={signal.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-mono text-[#5D6478] hover:text-[#8E2A3D] transition-colors duration-200 mt-auto"
-              >
-                {signal.linkLabel}
-              </a>
+              {signal.link ? (
+                <a
+                  href={signal.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-[#5D6478] hover:text-[#8E2A3D] transition-colors duration-200 mt-auto"
+                >
+                  {signal.linkLabel}
+                </a>
+              ) : (
+                <p className="text-xs font-mono text-[#3D4860] mt-auto">
+                  Internal project
+                </p>
+              )}
             </motion.div>
           ))}
         </div>
